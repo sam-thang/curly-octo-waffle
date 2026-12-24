@@ -90,9 +90,9 @@ function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)(
     for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<n;i++){l+=((Math.random()*2-1)-l)*.35;d[i]=l*Math.exp(-i/(n*.2))*.16}}rv.buffer=ir;wet.gain.value=.6;out.connect(ac.destination);out.connect(rv);rv.connect(wet);wet.connect(ac.destination)}
   if(ac.state!=='running')ac.resume().catch(()=>{})}
 function string(m,who){const key=m+'/'+who;if(strings[key])return strings[key];const sr=ac.sampleRate,f=440*2**((m-69)/12),len=sr*2.6|0,b=ac.createBuffer(1,len,sr),d=b.getChannelData(0),br=who===1?.32:.6;
-  const sf=m>64?.16:.5,per=sr/f-sf,N=Math.floor(per),fr=per-N,ap=(1-fr)/(1+fr),l=new Float32Array(N);let lp=0,mean=0;for(let i=0;i<N;i++){lp+=((Math.random()*2-1)-lp)*br;l[i]=lp;mean+=lp/N}for(let i=0;i<N;i++)l[i]-=mean;
+  const sf=m>64?.08:.5,per=sr/f-sf,N=Math.floor(per),fr=per-N,ap=(1-fr)/(1+fr),l=new Float32Array(N);let lp=0,mean=0;for(let i=0;i<N;i++){lp+=((Math.random()*2-1)-lp)*br;l[i]=lp;mean+=lp/N}for(let i=0;i<N;i++)l[i]-=mean;
   const ex=l.slice(),pk=Math.floor(N*.18);for(let i=0;i<N;i++)l[i]=ex[i]-.8*ex[(i-pk+N)%N];
-  const loss=.5**(1/(f*(who===1?.75:.6)));let i=0,pv=0,x1=0,y1=0;for(let t=0;t<len;t++){const v=l[i],av=(v*(1-sf)+pv*sf)*loss;pv=v;const y=ap*av+x1-ap*y1;x1=av;y1=y;l[i]=y;d[t]=v;i=(i+1)%N}
+  const loss=.5**(1/(f*(who===1?.75:1.4)));let i=0,pv=0,x1=0,y1=0;for(let t=0;t<len;t++){const v=l[i],av=(v*(1-sf)+pv*sf)*loss;pv=v;const y=ap*av+x1-ap*y1;x1=av;y1=y;l[i]=y;d[t]=v;i=(i+1)%N}
   let mx=0;for(const v of d)mx=Math.max(mx,Math.abs(v));for(let t=0;t<len;t++)d[t]*=.42/mx*Math.min(1,t/20,(len-t)/(sr*.3));return strings[key]=b}
 function pluck(m,who,t,v=1,d=9){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=string(m,who);g.gain.setValueAtTime(v*(who===1?.95:.8),t);g.gain.setTargetAtTime(0,t+d,.12);s.connect(g);
   if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=[-.3,.3,0][who];g.connect(p);p.connect(out)}else g.connect(out);s.start(t);const o={s,g};live.push(o);s.onended=()=>{live=live.filter(q=>q!==o)}}
