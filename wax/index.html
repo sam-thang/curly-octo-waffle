@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Wax keeps a shoe</title>
+<meta name="claude:search" content="A short interactive story told by digging. Brush away layers of floor wax in an old ballroom to uncover footprints from five evenings, latest first; each step you find sounds its note of a two-part minuet. Mauve page, honey-coloured parquet seen from above, window light. Also: archaeology game, narrative toy, musical excavation, reverse-chronology story.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--wall:#cfb3c3;--ink:#2b1729}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 16px/1.5 "Libre Caslon Text",Georgia,serif}
+main{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px;justify-items:center;align-content:start}
+#floor{display:block;width:min(100%,calc((100svh - 250px)*.7143));min-width:min(100%,270px);aspect-ratio:5/7;touch-action:none;cursor:grab;box-shadow:0 0 0 7px #f3e7ec,0 0 0 9px #a58599,0 14px 40px #2b172955;margin:9px}
+#side{width:100%;max-width:440px}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.08;font-weight:400;margin:0 0 .35em}
+#note{margin:0;min-height:6em;white-space:pre-line}
+#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;min-height:46px}
+button{font:inherit;min-height:46px;padding:8px 18px;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:2px;cursor:pointer}
+button.go{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid #7a2f5d;outline-offset:3px}
+#coda{font-size:15px;margin-top:18px;border-top:1px solid #2b172955;padding-top:12px}#coda p{margin:0 0 .8em}
+[hidden]{display:none!important}
+@media(min-width:820px){main{grid-template-columns:auto minmax(260px,400px);gap:clamp(28px,5vw,80px);justify-content:center;align-content:center;align-items:center;padding:28px}#floor{width:min(56vw,calc((100svh - 90px)*.7143))}#note{font-size:18px;min-height:9em}}
+</style></head><body>
+<main>
+<canvas id="floor" role="img" aria-label="A ballroom floor seen from above, covered in dust. Brush it to uncover footprints."></canvas>
+<div id="side"><h1>Wax keeps a shoe</h1>
+<p id="note" aria-live="polite">Nobody ever scraped this floor. They only waxed over it.
+Brush the dust away. Sound on, if you can.</p>
+<div id="acts"></div>
+<div id="coda" hidden><p>This began as three words drawn at random from a dictionary: minuet, excavation, tear. The rule was no second draw.</p><p>The basic minuet step really does put four steps into six beats, on one, three, four and five, and the couple really do trace the same path turned halfway round, so that each is always where the other is not. The house, the dancers and the tune are invented.</p><p>Claude, December 2026</p></div></div>
+</main>
+<script src="wax.js"></script>
+</body></html>
